@@ -1,0 +1,232 @@
+@charset "UTF-8";
+
+
+@font-face {
+    font-family: 'ClipArtKorea';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2510-2@1.0/ClipartkoreaTTF-Light.woff2') format('woff2');
+    font-weight: 300;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'ClipArtKorea';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2510-2@1.0/ClipartkoreaTTF-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'ClipArtKorea';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2510-2@1.0/ClipartkoreaTTF-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'ClipArtKorea';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2510-2@1.0/ClipartkoreaTTF-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+/*========== RESET ==========*/
+* {
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+    font-family: 'ClipArtKorea', sans-serif;
+    font-weight:700;
+}
+a {
+    display:block;
+    text-decoration: none;
+    color:#000;
+}
+ul {
+    list-style:none;
+}
+
+
+/*========== HEADER ==========*/
+header {
+    position:sticky;
+    top:0;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    width:100%;
+    height:80px;
+    background:rgba(255, 255, 255, .5);
+}
+#navToggle {
+    display: none;
+}
+.side-nav {
+    position:fixed;
+    top:0;
+    left:100%;
+    width:50%;
+    height:100vh;
+    background:red;
+    transition:all .5s ease-in-out;
+}
+.hamburger {
+    font-size:40px;
+}
+#navToggle:checked ~ .side-nav {
+    transform:translateX(-100%);
+}
+.btn-close {
+    position:absolute;
+    font-size:40px;
+    top:30px;
+    right:30px;
+    cursor:pointer
+}
+
+
+
+/*========== CONTAINER ==========*/
+#container {
+    width:100%;
+    background:blue;
+}
+
+/*index.html*/
+.video {
+    width:100%;
+    max-width:100%;
+}
+.video video {
+    width:100%;
+    max-width:100%;
+    object-fit:cover;
+}
+.video iframe {
+    width:100%;
+}
+
+.slide {
+    position:relative;
+    width:500px;
+    height:500px;
+    background:green;
+    margin:48px auto;
+}
+.slide li img {
+    width:100%;
+}
+.slide li {
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    opacity:0;
+    animation:fade 15s infinite;
+}
+@keyframes fade {
+    0% { opacity:0;}
+    10% {opacity:1;}
+    40% {opacity:1;}
+    50% {opacity:0;}
+    100% {opacity:0;}
+}
+.slide li:nth-child(1) {
+    animation-delay:0s;
+}
+.slide li:nth-child(2) {
+    animation-delay:5s;
+}
+.slide li:nth-child(3) {
+    animation-delay:10s;
+}
+
+/*photo.html*/
+.photo-list {
+    display:flex;
+}
+.modal {
+    display:none;
+    justify-content: center;
+    align-items: center;
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0, 0, 0, .8);
+}
+.modal:target {
+    display:flex;
+}
+.modal-content {
+    position:relative;
+}
+.close-btn {
+    position:absolute;
+    top:-30px;
+    right:-30px;
+    color:#fff;
+    font-size:40px;
+}
+
+/*profile.html*/
+.profile {
+    display:grid;
+    grid-template-columns:repeat(6, calc(100% / 6));
+    grid-template-rows:repeat(3, calc((100vh - 150px) / 3));
+    grid-template-areas:
+    'desc desc desc desc txt txt'
+    'img img img slide txt txt'
+    'img img img audio audio audio'
+}
+.desc-wrap {
+    grid-area:desc;
+    background:aqua;
+}
+.slide-wrap {
+    grid-area:slide;
+    background:yellow;
+}
+.img-profile {
+    grid-area:img;
+    background:indianred;
+}
+.txt-profile {
+    grid-area:txt;
+    background:greenyellow;
+}
+.audio-wrap {
+    grid-area:audio;
+    background:mediumblue;
+}
+
+
+
+/*========== FOOTER ==========*/
+footer {
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    width:100%;
+    height:70px;
+    background:pink;
+    padding:0 24px;
+}
+footer .sns {
+    display:flex;
+    gap:36px;
+}
+footer .sns a {
+    width:50px;
+    height:50px;
+    text-indent:-9999px;
+    overflow:hidden;
+}
+footer .sns li:nth-child(1) {
+    background:url('img/icon_sns_1.png') no-repeat;
+    background-size:contain;
+}
+footer .sns li:nth-child(2) {
+    background:url('img/icon_sns_2.png') no-repeat;
+    background-size:contain;
+}

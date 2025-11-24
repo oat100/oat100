@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="wrap">
+        <header>
+            <input type="checkbox" id="navToggle">
+            <h1><a href="index.html">ododog</a></h1>
+            <label for="navToggle" class="hamburger">🎃</label>
+            <nav class="side-nav">
+                <ul>
+                    <li><a href="index.html">home</a></li>
+                    <li><a href="profile.html">profile</a></li>
+                    <li><a href="photo.html">photo</a></li>
+                </ul>
+                <label for="navToggle" class="btn-close">x</label>
+            </nav>
+        </header>
+        <!--header-->
+
+        <div id="container">
+            <div class="photo">
+                <ul class="photo-list">
+                    <li><a href="#modal1">
+                        <img src="img/img_photo_1.jpg" alt="생선생선">
+                    </a></li>
+                    <li><a href="#modal2">
+                        <img src="img/img_photo_2.jpg" alt="국수국수">
+                    </a></li>
+                </ul>
+                <div class="modal" id="modal1">
+                    <div class="modal-content">
+                        <a href="#" class="close-btn">x</a>
+                        <img src="img/img_photo_1.jpg" alt="생선생선">
+                    </div>
+                </div>
+                <div class="modal" id="modal2">
+                    <div class="modal-content">
+                        <a href="#" class="close-btn">x</a>
+                        <img src="img/img_photo_2.jpg" alt="국수국수">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--container-->
+
+        <footer>
+            <p>&copy; ododog</p>
+            <ul class="sns">
+                <li><a href="http://ododog12.com/" target="_blank">인스타</a></li>
+                <li><a href="http://ododog12.com/" target="_blank">사이트</a></li>
+            </ul>
+        </footer>
+        <!--footer-->
+
+    </div>
+</body>
+</html>
